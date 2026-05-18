@@ -1,0 +1,256 @@
+/* --- ESTILOS GENERALES Y RESET --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f7f6;
+    color: #333;
+    line-height: 1.6;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #1a365d;
+}
+
+/* --- NAVBAR (Flexbox) --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background-color: #ffffff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #0077b6;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    margin-left: 1.5rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #0077b6;
+}
+
+/* --- HERO BANNER (Flexbox) --- */
+.hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    height: 60vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                url('https://images.unsplash.com/photo-1578593139888-39622e207764?q=80&w=1200') no-repeat center center/cover;
+    color: #fff;
+    padding: 0 1rem;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    max-width: 600px;
+}
+
+.btn {
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+    background-color: #0077b6;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+    background-color: #0096c7;
+    transform: scale(1.05);
+}
+
+/* --- GALERÍA (CSS Grid con Extras/Transiciones) --- */
+.galeria-container {
+    padding: 4rem 5%;
+}
+
+.grid-galeria {
+    display: grid;
+    /* auto-fit calcula automáticamente cuántas columnas caben según el tamaño mínimo */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.tarjeta {
+    background-color: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    cursor: pointer;
+    /* Transición suave para el efecto Hover */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efectos visuales extras en las tarjetas */
+.tarjeta:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+}
+
+.tarjeta-img {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+}
+
+.tarjeta-info {
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.tarjeta-info h3 {
+    color: #1a365d;
+}
+
+/* --- INFORMACIÓN (Flexbox con wrap) --- */
+.info-section {
+    padding: 4rem 5%;
+    background-color: #e9ecef;
+}
+
+.flex-info {
+    display: flex;
+    justify-content: space-around;
+    gap: 2rem;
+    flex-wrap: wrap; /* Permite que bajen si no caben */
+}
+
+.info-box {
+    flex: 1;
+    min-width: 250px; /* Asegura un tamaño mínimo antes de romperse */
+    background-color: #fff;
+    padding: 2rem;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* --- FOOTER (Flexbox) --- */
+.footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    background-color: #1a365d;
+    color: #fff;
+    text-align: center;
+}
+
+/* --- MODAL INTERACTIVO (JavaScript target) --- */
+.modal {
+    display: none; /* Oculto por defecto */
+    position: fixed;
+    z-index: 200;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 2.5rem;
+    border-radius: 10px;
+    max-width: 500px;
+    width: 90%;
+    position: relative;
+    text-align: center;
+    animation: unroll 0.3s ease-out;
+}
+
+@keyframes unroll {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: #aaa;
+}
+
+.close-btn:hover {
+    color: #333;
+}
+
+
+/* 📱 RESPONSIVIDAD OBLIGATORIA (Media Queries) */
+
+/* Escritorio / Tablet Grande (Ya manejado nativamente por el Grid auto-fit, pero aseguramos las pautas) */
+@media (min-width: 901px) {
+    .grid-galeria {
+        grid-template-columns: repeat(3, 1fr); /* Forzamos 3+ columnas */
+    }
+}
+
+/* Tablet (max-width: 900px) */
+@media (max-width: 900px) {
+    .grid-galeria {
+        grid-template-columns: repeat(2, 1fr); /* 2 Columnas */
+    }
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+}
+
+/* Móvil (max-width: 600px) */
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column; /* Elementos en columna */
+        gap: 1rem;
+    }
+
+    .nav-links {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .nav-links a {
+        margin: 0 0.8rem;
+    }
+
+    .grid-galeria {
+        grid-template-columns: 1fr; /* 1 Sola columna */
+    }
+
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+}

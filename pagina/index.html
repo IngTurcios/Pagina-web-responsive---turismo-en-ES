@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turismo El Salvador</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">El Salvador 🇸🇻</div>
+        <nav class="nav-links">
+            <a href="#hero">Inicio</a>
+            <a href="#galeria">Destinos</a>
+            <a href="#info">Información</a>
+        </nav>
+    </header>
+
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h1>Descubre la Tierra de Anfitriones</h1>
+            <p>Playas impresionantes, volcanes majestuosos y cultura viva en el corazón de Centroamérica.</p>
+            <button id="btn-explorar" class="btn">Explorar Ahora</button>
+        </div>
+    </section>
+
+    <section id="galeria" class="galeria-container">
+        <h2>Destinos Destacados</h2>
+        <div class="grid-galeria">
+            <div class="tarjeta" data-lugar="El Tunco" data-desc="Famosa playa ideal para el surf y con un ambiente nocturno vibrante.">
+                <div class="tarjeta-img" style="background-image: url('https://images.unsplash.com/photo-1590001155093-a3c66ab0c3ff?q=80&w=500');"></div>
+                <div class="tarjeta-info"><h3>Playa El Tunco</h3></div>
+            </div>
+            <div class="tarjeta" data-lugar="Santa Ana" data-desc="Un majestuoso volcán con un lago turquesa en su cráter (Coatepeque) muy cerca.">
+                <div class="tarjeta-img" style="background-image: url('img/santa_ana.jpg');"></div>
+                <div class="tarjeta-info"><h3>Volcán de Santa Ana</h3></div>
+            </div>
+            <div class="tarjeta" data-lugar="Suchitoto" data-desc="Pueblo colonial con calles empedradas y una vista hermosa al Lago de Suchitlán.">
+                <div class="tarjeta-img" style="background-image: url('img/suchitoto.jpeg');"></div>
+                <div class="tarjeta-info"><h3>Suchitoto</h3></div>
+            </div>
+            <div class="tarjeta" data-lugar="Ruta de las Flores" data-desc="Un recorrido por pueblos pintorescos, cafetales, clima fresco y gastronomía local.">
+                <div class="tarjeta-img" style="background-image: url('img/ruta.jpeg');"></div>
+                <div class="tarjeta-info"><h3>Ruta de las Flores</h3></div>
+            </div>
+            <div class="tarjeta" data-lugar="Joyas de Cerén" data-desc="Patrimonio de la Humanidad, conocido como la Pompeya de América por su preservación arqueológica.">
+                <div class="tarjeta-img" style="background-image: url('img/joya.jpg');"></div>
+                <div class="tarjeta-info"><h3>Joya de Cerén</h3></div>
+            </div>
+            <div class="tarjeta" data-lugar="Centro Histórico" data-desc="El corazón de la capital, albergando el Palacio Nacional, el Teatro y la renovada Plaza Libertad.">
+                <div class="tarjeta-img" style="background-image: url('img/chss.png');"></div>
+                <div class="tarjeta-info"><h3>Centro Histórico SS</h3></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="info" class="info-section">
+        <h2>Datos Clave del País</h2>
+        <div class="flex-info">
+            <div class="info-box">
+                <h3>Clima Cálido</h3>
+                <p>Disfruta de un clima tropical perfecto durante todo el año, ideal para la playa y la aventura.</p>
+            </div>
+            <div class="info-box">
+                <h3>Gastronomía</h3>
+                <p>No puedes irte sin probar las pupusas, el plato nacional por excelencia hecho de maíz o arroz.</p>
+            </div>
+            <div class="info-box">
+                <h3>Distancias Cortas</h3>
+                <p>Conocido como "el país de los 40 minutos", puedes desayunar en el volcán y almorzar en la playa.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 El Salvador Turismo. Todos los derechos reservados.</p>
+    </footer>
+
+    <div id="modal-destino" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 id="modal-titulo">Destino</h2>
+            <p id="modal-descripcion">Descripción detallada aquí.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
